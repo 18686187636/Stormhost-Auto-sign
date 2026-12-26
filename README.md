@@ -4,7 +4,7 @@
 通过 GitHub Actions 定时使用你的 Telegram 个人账号向 `@stormuser_bot` 发送 `/sign` 命令，实现每日自动签到。
 
 ---
-
+ 
 ## ✨ 功能特点
 
 - 🔐 使用你的真实 Telegram 账号（非 Bot）完成签到
