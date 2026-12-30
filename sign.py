@@ -11,11 +11,11 @@ from telethon.network.connection.tcpabridged import ConnectionTcpAbridged
 
 API_ID = int(os.environ.get('TG_API_ID', '0').strip())
 API_HASH = os.environ.get('TG_API_HASH', '').strip()
-SESSION_STRING = os.environ.get('TG_SESSION_STRING', '').strip()
+SESSION_STRING = os.environ.get('SESSION_STRING_1', '').strip()
 PROXY_SERVER = os.environ.get('PROXY_SERVER', '').strip()
 
 if not all([API_ID, API_HASH, SESSION_STRING]):
-    print("❌ 缺少必要的环境变量：请设置 TG_API_ID, TG_API_HASH, TG_SESSION_STRING")
+    print("❌ 缺少必要的环境变量：请设置 TG_API_ID, TG_API_HASH, SESSION_STRING_1")
     sys.exit(1)
 
 print(f"API_ID 长度: {len(str(API_ID))}, API_HASH 长度: {len(API_HASH)}")
