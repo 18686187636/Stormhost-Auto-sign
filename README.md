@@ -86,7 +86,7 @@ SESSION_STRING = 1AZX12345...
 |------------|-----|
 | `TG_API_ID` | 你的 `api_id`（纯数字） |
 | `TG_API_HASH` | 你的 `api_hash` |
-| `TG_SESSION_STRING` | 上一步生成的 `SESSION_STRING` |
+| `SESSION_STRING_1` | 上一步生成的 `SESSION_STRING` |
 
 ### 5. 将脚本文件放入仓库
 
@@ -129,7 +129,7 @@ jobs:
         env:
           TG_API_ID: ${{ secrets.TG_API_ID }}
           TG_API_HASH: ${{ secrets.TG_API_HASH }}
-          TG_SESSION_STRING: ${{ secrets.TG_SESSION_STRING }}
+          SESSION_STRING_1: ${{ secrets.SESSION_STRING_1 }}
         run: python sign.py
 ```
 
@@ -153,10 +153,10 @@ from telethon.sessions import StringSession
 async def main():
     api_id_str = os.environ.get("TG_API_ID")
     api_hash = os.environ.get("TG_API_HASH")
-    session_str = os.environ.get("TG_SESSION_STRING")
+    session_str = os.environ.get("SESSION_STRING_1")
 
     if not all([api_id_str, api_hash, session_str]):
-        print("❌ 请设置环境变量 TG_API_ID, TG_API_HASH, TG_SESSION_STRING")
+        print("❌ 请设置环境变量 TG_API_ID, TG_API_HASH, SESSION_STRING_1")
         sys.exit(1)
 
     try:
@@ -212,7 +212,7 @@ if __name__ == "__main__":
 ```bash
 export TG_API_ID=你的api_id
 export TG_API_HASH=你的api_hash
-export TG_SESSION_STRING=你的会话字符串
+export SESSION_STRING_1=你的会话字符串
 python sign.py
 ```
 
